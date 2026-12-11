@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>С Днём Рождения! 🎉</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#670626">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="С Днём Рождения!">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    
+    <!-- Элегантные шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cherry: #670626;
+            --ivory: #F7F1EA;
+            --text-dark: #3a2a2e; /* Темно-коричневый для читаемости */
+            --glass: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(103, 6, 38, 0.15);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--ivory) 0%, #ebdcd0 100%);
+            margin: 0;
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: var(--text-dark);
+            overflow-y: auto; 
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Конфетти на фоне */
+        .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .confetti { position: absolute; font-size: 20px; animation: fall linear infinite; opacity: 0.6; }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Стеклянные карточки */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 25px 20px;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px 0 rgba(103, 6, 38, 0.08);
+            text-align: center;
+            z-index: 1;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .hidden { display: none !important; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        h1 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 28px; margin: 0 0 10px; color: var(--cherry); }
+        h2 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 22px; margin: 0 0 15px; color: var(--cherry); }
+        .lead { font-weight: 400; font-size: 14px; color: #5c4a4e; margin: 0 0 20px; line-height: 1.6; }
+
+        /* Кнопки */
+        .tap-btn {
+            display: block; width: 100%; padding: 16px;
+            background: transparent; color: var(--cherry);
+            border: 2px solid var(--cherry); border-radius: 12px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 10px rgba(103, 6, 38, 0.1);
+            transition: all 0.3s; margin-top: 10px;
+        }
+        .tap-btn:active { background: var(--cherry); color: var(--ivory); transform: scale(0.98); }
+
+        /* Экран установки */
+        .step { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; padding: 12px; background: rgba(255,255,255,0.8); border-radius: 16px; text-align: left; border: 1px solid #eee; }
+        .step-num { flex-shrink: 0; width: 24px; height: 24px; background: var(--cherry); color: var(--ivory); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 12px; }
+        .step-text { font-size: 13px; line-height: 1.4; color: #5c4a4e; }
+        .step-text b { color: var(--cherry); }
+
+        /* Торт со свечами */
+        .cake-container { margin: 20px 0; position: relative; display: inline-block; cursor: pointer; }
+        .cake-emoji { font-size: 80px; display: block; transition: transform 0.3s; filter: drop-shadow(0 10px 10px rgba(103, 6, 38, 0.15)); }
+        .cake-container:active .cake-emoji { transform: scale(0.9); }
+        
+        .candle-flames { position: absolute; top: -10px; left: 0; width: 100%; display: flex; justify-content: center; gap: 15px; pointer-events: none; }
+        .flame { font-size: 24px; animation: flicker 0.5s infinite alternate; }
+        @keyframes flicker { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.1); opacity: 0.8; } }
+
+        /* Блок от любимого */
+        .army-letter {
+            background: var(--ivory); border: 1px dashed var(--cherry);
+            border-radius: 10px; padding: 20px; margin-top: 15px;
+            text-align: left; font-size: 14px; line-height: 1.7;
+            color: #3a2a2e; font-style: italic;
+            box-shadow: inset 0 0 20px rgba(103, 6, 38, 0.05);
+        }
+
+        /* Коробка с подарком */
+        .gift-box { font-size: 70px; cursor: pointer; display: inline-block; transition: transform 0.3s; animation: float 2s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .gift-message { font-size: 16px; font-weight: 600; color: var(--cherry); margin-top: 15px; min-height: 50px; display: flex; align-items: center; justify-content: center; text-align: center; }
+
+        .banner { position: fixed; bottom: 20px; left: 15px; right: 15px; max-width: 400px; margin: 0 auto; background: var(--cherry); color: var(--ivory); padding: 12px 18px; border-radius: 14px; font-size: 13px; text-align: center; z-index: 100; box-shadow: 0 0 15px rgba(103, 6, 38, 0.4); }
+    </style>
+</head>
+<body>
+
+    <div class="confetti-container" id="confetti-container"></div>
+
+    <!-- ЭКРАН 1: Установка -->
+    <div id="install-screen" class="glass-card hidden">
+        <h1>Привет, красотка! 🍒</h1>
+        <p class="lead">Это маленький сюрприз, сделанный специально для тебя. Добавь его на главный экран телефона — и оно всегда будет под рукой.</p>
+
+        <div id="instructions-android" class="hidden">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Нажми на <b>три точки</b> в правом верхнем углу браузера</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b></div></div>
+            <button id="android-native-install" class="tap-btn hidden">Установить в 1 клик</button>
+        </div>
+
+        <div id="instructions-ios" class="hidden">
+            <div class="step"><div class="step-num">1</div><div class="step-text">Внизу экрана нажми на кнопку <b>«Поделиться»</b> (квадрат со стрелкой)</div></div>
+            <div class="step"><div class="step-num">2</div><div class="step-text">Пролистай меню и выбери <b>«На экран “Домой”»</b></div></div>
+        </div>
+
+        <button id="skip-btn" class="tap-btn" style="border-color: #aaa; color: #888;">Продолжить в браузере →</button>
+    </div>
+
+    <!-- ЭКРАН 2: Поздравление -->
+    <div id="birthday-screen" class="hidden" style="width: 100%; max-width: 400px; z-index: 1;">
+        
+        <!-- Блок 1: Главное поздравление -->
+        <div class="glass-card">
+            <h1>С Днём Рождения! 🎉</h1>
+            <p class="lead">Ты — невероятная, сильная и самая красивая. Пусть этот год принесёт тебе только счастье!</p>
+            
+            <div class="cake-container" id="cake-container">
+                <div class="candle-flames" id="flames">
+                    <span class="flame">🔥</span><span class="flame">🔥</span><span class="flame">🔥</span>
+                </div>
+                <span class="cake-emoji">🎂</span>
+            </div>
+            <p class="lead" style="font-size: 12px;">Нажми на торт, чтобы задуть свечи!</p>
+            <div id="cake-msg" class="gift-message" style="min-height: 20px; margin-top: 5px;"></div>
+        </div>
+
+        <!-- Блок 2: Тайное послание -->
+        <div class="glass-card">
+            <h2>Для твоего сердца 💌</h2>
+            <p class="lead">Даже на расстоянии, вдали от дома, ты — самый надежный тыл и главная поддержка.</p>
+            <div class="army-letter">
+                «Милая, я знаю, как иногда бывает тяжело ждать и верить. Но знай: каждый день я думаю о тебе. Спасибо тебе за твое терпение, за твою любовь и за то, что ты у меня есть. Ты — моя самая главная награда. С твоим днём, родная! ❤️»
+            </div>
+        </div>
+
+        <!-- Блок 3: Коробка с подарком -->
+        <div class="glass-card">
+            <h2>Подарок 🎁</h2>
+            <div class="gift-box" id="gift-box">🎁</div>
+            <div id="gift-message" class="gift-message">Нажми на коробку, чтобы открыть</div>
+        </div>
+
+        <!-- Блок 4: Комплименты -->
+        <div class="glass-card" style="margin-bottom: 60px;">
+            <h2>За что мы тебя любим</h2>
+            <div id="compliment-text" class="gift-message" style="font-style: italic;">Нажми, чтобы узнать 👇</div>
+            <button class="tap-btn" id="compliment-btn">Получить комплимент ✨</button>
+        </div>
+
+    </div>
+
+    <div id="reminder" class="banner hidden">Добавь на главный экран, чтобы открывать с иконки 🍒</div>
+
+    <script>
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+        // --- ДАННЫЕ ---
+        const compliments = [
+            "Ты самая красивая, даже когда только просыпаешься ☀️",
+            "Твоя улыбка лечит любые раны 💖",
+            "Ты невероятно сильная девушка, мы тобой восхищаемся 💪",
+            "С тобой даже в армии ждать легче 🫂",
+            "У тебя самое доброе сердце на свете 🌸",
+            "Ты — лучшая во всём (и с этим не поспоришь) 🏆"
+        ];
+
+        const giftWishes = [
+            "Пусть сбудутся все самые заветные мечты! ✨",
+            "Хочу пожелать тебе бесконечного счастья и цветов! 🌹",
+            "Желаю тебе много путешествий и ярких моментов! ✈️",
+            "Пусть каждый день приносит повод для улыбки! 😊",
+            "Главный подарок — это то, что тебя любят и ждут! ❤️"
+        ];
+
+        // --- ЭЛЕМЕНТЫ ---
+        const installScreen = document.getElementById('install-screen');
+        const birthdayScreen = document.getElementById('birthday-screen');
+        const reminder = document.getElementById('reminder');
+        
+        function showBirthday() {
+            installScreen.classList.add('hidden');
+            birthdayScreen.classList.remove('hidden');
+            reminder.classList.add('hidden');
+            createConfetti();
+        }
+
+        if (isStandalone) { showBirthday(); } 
+        else { installScreen.classList.remove('hidden'); detectPlatform(); }
+
+        function detectPlatform() {
+            const ua = navigator.userAgent.toLowerCase();
+            const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroid = /android/.test(ua);
+            if (isIOS) document.getElementById('instructions-ios').classList.remove('hidden');
+            else if (isAndroid) document.getElementById('instructions-android').classList.remove('hidden');
+        }
+
+        let deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault(); deferredPrompt = e;
+            const btn = document.getElementById('android-native-install');
+            if(btn) {
+                btn.classList.remove('hidden');
+                btn.addEventListener('click', async () => {
+                    if (!deferredPrompt) return;
+                    deferredPrompt.prompt();
+                    await deferredPrompt.userChoice; deferredPrompt = null; btn.classList.add('hidden');
+                });
+            }
+        });
+
+        document.getElementById('skip-btn').addEventListener('click', () => {
+            showBirthday();
+            setTimeout(() => reminder.classList.remove('hidden'), 3000);
+            setTimeout(() => reminder.classList.add('hidden'), 10000);
+        });
+
+        // --- ТОРТ И СВЕЧИ ---
+        let candlesBlown = false;
+        document.getElementById('cake-container').addEventListener('click', function() {
+            if (candlesBlown) return;
+            
+            candlesBlown = true;
+            document.getElementById('flames').innerHTML = ''; // Убираем огоньки
+            document.getElementById('cake-msg').textContent = "Ура! Свечи задуты! Загадывай желание! ✨";
+            
+            if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 100]);
+            
+            // Взрыв конфетти при задувании
+            createConfetti(30);
+        });
+
+        // --- КОРОБКА С ПОДАРКОМ ---
+        let isGiftOpen = false;
+        document.getElementById('gift-box').addEventListener('click', function() {
+            if (!isGiftOpen) {
+                this.textContent = '📭'; 
+                this.style.animation = 'none'; 
+                
+                const rand = Math.floor(Math.random() * giftWishes.length);
+                document.getElementById('gift-message').textContent = giftWishes[rand];
+                isGiftOpen = true;
+                
+                if (navigator.vibrate) navigator.vibrate([50, 50, 50]);
+            } else {
+                this.textContent = '🎁';
+                this.style.animation = 'float 2s ease-in-out infinite';
+                document.getElementById('gift-message').textContent = "Нажми на коробку, чтобы открыть";
+                isGiftOpen = false;
+            }
+        });
+
+        // --- КОМПЛИМЕНТЫ ---
+        document.getElementById('compliment-btn').addEventListener('click', () => {
+            const el = document.getElementById('compliment-text');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                const rand = Math.floor(Math.random() * compliments.length);
+                el.textContent = compliments[rand];
+                el.style.opacity = 1;
+            }, 150);
+            if (navigator.vibrate) navigator.vibrate(40);
+        });
+
+        // --- КОНФЕТТИ ---
+        function createConfetti(amount = 50) {
+            const container = document.getElementById('confetti-container');
+            // Поменяли цвета на вишневые и кремовые
+            const colors = ['🍒', '🎈', '✨', '💖', '🥂', '⭐'];
+            
+            for (let i = 0; i < amount; i++) {
+                let conf = document.createElement('div');
+                conf.classList.add('confetti');
+                conf.textContent = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                conf.style.animationDelay = Math.random() * 2 + 's';
+                conf.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                container.appendChild(conf);
+                
+                setTimeout(() => conf.remove(), 5000);
+            }
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+        }
+    </script>
+</body>
+</html>
