@@ -266,8 +266,12 @@
                 
                 if (navigator.vibrate) navigator.vibrate([100, 50, 100, 50, 200, 100, 300]);
 
-                // ЗАПУСК САЛЮТА!
-                triggerFireworks(e.clientX, e.clientY);
+                // Более надежный запуск салюта (от центра коробки)
+                let rect = giftBox.getBoundingClientRect();
+                let centerX = rect.left + rect.width / 2;
+                let centerY = rect.top + rect.height / 2;
+                
+                triggerFireworks(centerX, centerY);
                 setTimeout(() => triggerFireworks(window.innerWidth/2, window.innerHeight/2), 200);
                 setTimeout(() => triggerFireworks(window.innerWidth/3, window.innerHeight/3), 400);
                 setTimeout(() => triggerFireworks(window.innerWidth - window.innerWidth/3, window.innerHeight/2), 600);
